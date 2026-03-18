@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coffee Guard — Coffee Disease Prediction System
 
-## Getting Started
+A farmer-facing web app for early detection and monitoring of coffee leaf rust risk. Built with Next.js, TypeScript, and TailwindCSS.
 
-First, run the development server:
+## Features
+
+- **Multi-field management** — Add, monitor, and delete multiple coffee fields
+- **Real-time risk scoring** — 0–100 risk score powered by live weather data from Open-Meteo
+- **Risk trend tracking** — Tracks risk history per field to show increasing/stable/decreasing trends
+- **AI-style explanations** — Human-readable breakdown of what's driving the risk score
+- **Actionable recommendations** — Field-size-aware treatment and prevention advice
+- **Map view** — Leaflet map showing all fields color-coded by risk level
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org) (App Router) + TypeScript
+- [TailwindCSS](https://tailwindcss.com) for styling
+- [Open-Meteo](https://open-meteo.com) for free weather data (no API key required)
+- [Leaflet](https://leafletjs.com) + [react-leaflet](https://react-leaflet.js.org) for maps
+
+## Running Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+No environment variables are required — weather data is fetched from the public Open-Meteo API.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Available Scripts
 
-## Learn More
+```bash
+npm run dev       # Start development server
+npm run build     # Production build
+npm run lint      # Run ESLint + Prettier checks
+npx tsc --noEmit  # TypeScript type check
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/
+  setup/        # Field onboarding form
+  dashboard/    # Multi-field risk dashboard
+  map/          # Leaflet map view
+  test/         # Developer test page (uses single stored profile)
+  api/predict/  # POST endpoint: lat + lon + fieldSize → risk + recommendations
+components/
+  FieldMap.tsx  # Leaflet map component (SSR-safe)
+  TrendBadge.tsx
+lib/
+  prediction.ts         # Two-model disease risk engine
+  recommendationEngine.ts
+  trendEngine.ts        # Per-field risk history in localStorage
+  farmStorage.ts        # Multi-field CRUD with localStorage migration
+services/
+  weather.ts    # Open-Meteo API client
+types/
+  farm.ts
+  weather.ts
+  disease.ts
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploying to Vercel
 
-## Deploy on Vercel
+1. Push the project to a GitHub repository
+2. Import the repo at [vercel.com/new](https://vercel.com/new)
+3. Vercel will auto-detect Next.js — no configuration needed
+4. Click **Deploy**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No environment variables need to be set.
